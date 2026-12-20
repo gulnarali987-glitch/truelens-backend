@@ -76,7 +76,7 @@ function WordTower({ items }) {
           className="flex items-center gap-4 md:gap-6"
         >
           <Chip className="border-[#EEF1F6]/30 text-[#EEF1F6]/60">{String(i + 1).padStart(2, "0")}</Chip>
-          <span className={`font-poster text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tighter ${row.accent ? "text-[#FFD84D]" : "text-[#EEF1F6]"}`}>
+          <span className={`font-poster text-6xl md:text-8xl lg:text-8xl leading-[0.9] tracking-tighter ${row.accent ? "text-[#FFD84D]" : "text-[#EEF1F6]"}`}>
             {row.word}
           </span>
           {row.icon}
@@ -146,8 +146,8 @@ function CornerSticker() {
       data-noburst
     >
       <div className="peel yellow" style={{ transform: "rotate(-4deg)" }}>
-        <div className="font-mono text-[10px] tracking-[0.24em] uppercase opacity-70">Tip</div>
-        <div className="font-poster text-lg leading-none mt-1">DRAG THE STICKERS →</div>
+        <div className="font-mono text-[10px] tracking-[0.24em] uppercase opacity-70">TrueLense</div>
+        <div className="font-poster text-lg leading-none mt-1">5 FREE CHECKS · NO SIGNUP</div>
       </div>
       <button onClick={() => setDismissed(true)} className="text-[10px] font-mono text-[#1B2340]/50 hover:text-[#1B2340]" data-noburst>dismiss ×</button>
     </motion.div>
@@ -218,10 +218,10 @@ export default function Landing() {
           </div>
 
           <div className="md:col-span-4 relative min-h-[420px] hidden md:block">
-            <div className="absolute top-6 right-2"><PeelSticker color="yellow" rotate={-8} size="md">SCAN NOW</PeelSticker></div>
-            <div className="absolute top-32 left-2"><PeelSticker color="mint" rotate={6} size="md">REAL ✓</PeelSticker></div>
-            <div className="absolute top-56 right-6"><PeelSticker color="coral" rotate={-4} size="md">AI-GEN?</PeelSticker></div>
-            <div className="absolute top-80 left-6"><PeelSticker color="paper" rotate={4} size="sm">DRAG ME</PeelSticker></div>
+            <div className="absolute top-6 right-2"><PeelSticker color="yellow" rotate={-8} size="md">5 CHECKERS, 1 APP</PeelSticker></div>
+            <div className="absolute top-32 left-2"><PeelSticker color="mint" rotate={6} size="md">ANY DEVICE ✓</PeelSticker></div>
+            <div className="absolute top-56 right-6"><PeelSticker color="coral" rotate={-4} size="md">REAL DETECTION ENGINES</PeelSticker></div>
+            <div className="absolute top-80 left-6"><PeelSticker color="paper" rotate={4} size="sm">CLEAR VERDICTS</PeelSticker></div>
           </div>
         </div>
 
@@ -245,9 +245,9 @@ export default function Landing() {
           <SpinMark size={220} color="#C1443B" />
         </div>
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-10 relative">
-          <div className="md:col-span-4">
+          <div className="md:col-span-12">
             <Chip className="border-[#EEF1F6]/30 text-[#EEF1F6]/60">00_1 — What we do</Chip>
-            <p className="mt-6 text-[#EEF1F6]/70 leading-relaxed max-w-sm">
+            <p className="mt-6 text-[#EEF1F6]/70 leading-relaxed max-w-xl">
               Five scanners. One clean verdict per check. Confidence in a number, reasons in plain English. That's it — that's the product.
             </p>
             <div className="mt-8 flex gap-2 flex-wrap">
@@ -256,7 +256,7 @@ export default function Landing() {
               <Chip className="border-[#EEF1F6]/30 text-[#EEF1F6]/80">TRAFILATURA</Chip>
             </div>
           </div>
-          <div className="md:col-span-8">
+          <div className="md:col-span-7">
             <WordTower
               items={[
                 { word: "TEXT", accent: false },
@@ -267,6 +267,24 @@ export default function Landing() {
               ]}
             />
           </div>
+          {/* Story video, side by side with the word tower */}
+          <div className="md:col-span-5 flex flex-col justify-center">
+            <div className="rounded-3xl overflow-hidden border border-[#EEF1F6]/20 shadow-2xl bg-black">
+              <video
+                src="/truelense-story.mp4"
+                poster="/logo.png"
+                className="w-full h-auto block"
+                controls
+                muted
+                loop
+                playsInline
+                autoPlay
+                preload="metadata"
+                data-testid="story-video"
+              />
+            </div>
+            <p className="mt-3 text-sm text-[#EEF1F6]/60">A 50-second story: how checking first can stop a scam. Tap the speaker icon for music.</p>
+          </div>
         </div>
       </section>
 
@@ -274,7 +292,7 @@ export default function Landing() {
       <section className="relative bg-[#EEF1F6] py-20 md:py-24 halftone">
         <div className="max-w-7xl mx-auto px-6 mb-10 flex items-end justify-between flex-wrap gap-4">
           <div>
-            <Chip className="border-[#1B2340]/30 text-[#1B2340]/70">00_2 — sample verdicts</Chip>
+            <Chip className="border-[#1B2340]/30 text-[#1B2340]/70">00_2 — Sample verdicts</Chip>
             <PopHeading text="GALLERY" className="text-5xl md:text-7xl mt-3" />
           </div>
           <div className="hidden md:flex items-center gap-3">
@@ -387,19 +405,18 @@ export default function Landing() {
         </div>
       </section>
 
-            <footer className="bg-[#0F1428] text-[#EEF1F6]/60 py-10 text-sm">       
-              <div className="max-w-7xl mx-auto px-6 flex flex-col items-center gap-4">          
-                <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[#EEF1F6]/80" data-testid="footer-links">            
-                  <Link to="/about" className="hover:text-white">About</Link>             
-                  <Link to="/faq" className="hover:text-white">FAQ</Link>            
-                  <Link to="/pricing" className="hover:text-white">Pricing</Link>            
-                  <a href="mailto:truelense.offical@gmail.com" className="hover:text-white">Contact</a>         
-                </nav>          
-                <div className="text-center">© 2026 TrueLense · Browser-first · Made with real APIs</div>        
-              </div>       
-            </footer> 
-            <footer className="bg-[#0F1428] text-[#EEF1F6]/60 py-8 text-center text-sm">
-        © 2026 TrueLense · Browser-first · Made with real APIs
+      <footer className="bg-[#0F1428] text-[#EEF1F6]/60 py-10 text-center text-sm">
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <img src="/logo.png" alt="TrueLense logo" className="w-9 h-9 rounded-lg" />
+          <span className="font-poster text-lg text-[#EEF1F6]">TrueLense</span>
+        </div>
+        <div className="flex items-center justify-center gap-6 flex-wrap mb-4">
+          <Link to="/about" className="hover:text-[#EEF1F6]">About</Link>
+          <Link to="/faq" className="hover:text-[#EEF1F6]">FAQ</Link>
+          <Link to="/pricing" className="hover:text-[#EEF1F6]">Pricing</Link>
+          <a href="mailto:truelense.offical@gmail.com" className="hover:text-[#EEF1F6]">Contact</a>
+        </div>
+        © 2026 TrueLense · Know what’s real. Instantly.
       </footer>
 
       <CornerSticker />
